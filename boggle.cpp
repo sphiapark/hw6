@@ -91,9 +91,39 @@ std::set<std::string> boggle(const std::set<std::string>& dict, const std::set<s
 	return result;
 }
 
-bool boggleHelper(const std::set<std::string>& dict, const std::set<std::string>& prefix, const std::vector<std::vector<char> >& board, 
-								   std::string word, std::set<std::string>& result, unsigned int r, unsigned int c, int dr, int dc)
-{
-//add your solution here!
 
+bool boggleHelper(const std::set<std::string>& dict,
+                  const std::set<std::string>& prefix,
+                  const std::vector<std::vector<char> >& board,
+                  std::string word,
+                  std::set<std::string>& result,
+                  unsigned int r, unsigned int c,
+                  int dr, int dc)
+{
+    // Base case: outside the board
+    if(r >= board.size() || c >= board[r].size()) {
+        return false;
+    }
+
+    // Add the current letter to the word
+    word += board[r][c];
+
+    // Continue searching if the word is a valid prefix
+    if(prefix.count(word) > 0) {
+        if(boggleHelper(dict, prefix, board, word,
+                        result, r + dr, c + dc, dr, dc)) {
+            return true;
+        }
+    }
+
+    // No longer valid word was found
+    // Insert the current word if it exists in the dictionary
+    if(dict.count(word) > 0) {
+        result.insert(word);
+        return true;
+    }
+
+    // No valid word was found
+    return false;
 }
+
